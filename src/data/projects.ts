@@ -51,6 +51,70 @@ export const projectsData: Project[] = [
     featured: true
   },
   {
+    id: 'enterprise-knowledge-platform',
+    title: 'Enterprise Knowledge Platform (EKP)',
+    subtitle: {
+      en: 'Multi-Tenant Enterprise RAG SaaS Operating in 1 GB RAM',
+      vi: 'Nền tảng Tri thức Doanh nghiệp RAG Đa người thuê (1 GB RAM)'
+    },
+    type: {
+      en: 'Enterprise SaaS Product',
+      vi: 'Sản phẩm SaaS Doanh nghiệp'
+    },
+    role: {
+      en: 'Sole Developer (Architecture • Backend • Frontend • DevOps)',
+      vi: 'Phát triển độc lập (Kiến trúc • Backend • Frontend • DevOps)'
+    },
+    description: {
+      en: 'A production-ready multi-tenant enterprise knowledge SaaS platform engineered with an Ultra-Lean architecture (FastAPI, PostgreSQL 16 RLS, FAISS mmap) to run end-to-end on a $0/month 1 GB RAM GCP e2-micro instance without Redis, Celery, or external Vector DBs.',
+      vi: 'Nền tảng tri thức doanh nghiệp đa người thuê (Multi-Tenant RAG SaaS) được thiết kế theo kiến trúc Ultra-Lean (FastAPI, PostgreSQL 16 RLS, FAISS mmap), vận hành trọn vẹn trên máy chủ GCP e2-micro 1 GB RAM với chi phí hạ tầng $0 mà không cần Redis, Celery hay Vector DB rời.'
+    },
+    technologies: [
+      'Python',
+      'FastAPI',
+      'PostgreSQL 16 (RLS/FTS)',
+      'FAISS (mmap)',
+      'React 19',
+      'TypeScript',
+      'Docker Compose',
+      'Nginx',
+      'MCP Server'
+    ],
+    features: {
+      en: [
+        'Ultra-Lean Architecture ($0 / 1 GB RAM): Single async FastAPI worker, PostgreSQL 16 (SKIP LOCKED job queue), and per-tenant FAISS IO_FLAG_MMAP indexes running smoothly on GCP e2-micro without Redis, Celery, or MinIO',
+        'True Multi-Tenant Isolation & Fail-Closed Security: PostgreSQL 16 Row-Level Security (RLS) enforced via NOSUPERUSER / NOBYPASSRLS role, department/tenant isolation, and per-tenant quota control (30 RPM / 16K TPM)',
+        'Zero Raw Storage & Hierarchical Ingestion: Parses PDF/DOCX/XLSX in memory, hashes SHA-256 for deduplication, stores parent/child chunks in PostgreSQL/FAISS, and immediately discards raw binaries',
+        'Hybrid Search + 3-Stage Context Filtering: Combines FAISS vector search and PostgreSQL Full-Text Search via Reciprocal Rank Fusion (RRF), compressing context by 60–70% before streaming citations via SSE',
+        'Custom MCP Server & 3-Tier Role Frontend: Exposes search_knowledge_base and get_document_context tools with ACL checks for Claude Desktop, paired with a React 19 / TypeScript SPA (Workspace, Tenant Admin, Platform Admin)'
+      ],
+      vi: [
+        'Kiến trúc Ultra-Lean ($0 / 1 GB RAM): FastAPI (1 async worker), PostgreSQL 16 (job queue SKIP LOCKED) và FAISS IO_FLAG_MMAP tách theo tenant chạy ổn định trên GCP e2-micro không cần Redis, Celery hay MinIO',
+        'Bảo mật Multi-Tenant & Fail-Closed: Áp dụng Row-Level Security (RLS) trên PostgreSQL 16 qua role NOSUPERUSER / NOBYPASSRLS, cô lập dữ liệu theo phòng ban/tenant và giới hạn quota (30 RPM / 16K TPM)',
+        'Zero Raw Storage & Hierarchical Ingestion: Parse PDF/DOCX/XLSX trong RAM, hash SHA-256 chống trùng lặp, tách parent/child chunk vào PostgreSQL/FAISS rồi hủy ngay file gốc',
+        'Hybrid Search & Lọc ngữ cảnh 3 tầng: Kết hợp FAISS và PostgreSQL FTS qua Reciprocal Rank Fusion (RRF), nén ngữ cảnh giảm 60–70% token đầu vào trước khi stream SSE kèm trích dẫn nguồn',
+        'MCP Server tự viết & Frontend 3 tầng vai trò: Cung cấp công cụ search_knowledge_base, get_document_context có kiểm tra ACL cho Claude Desktop, cùng giao diện React 19 / TypeScript (Workspace, Tenant Admin, Platform Admin)'
+      ]
+    },
+    metrics: {
+      en: [
+        'Infrastructure Cost: $0/month production stack (GCP e2-micro 1 GB RAM + Vercel Hobby + Let\'s Encrypt TLS)',
+        'Context Compression: 60–70% input token reduction via 3-stage filtering within a 16K TPM budget',
+        'Test Coverage: Verified by 80 backend tests (pytest), Playwright E2E suite, and automated endpoint test runner'
+      ],
+      vi: [
+        'Chi phí hạ tầng: $0/tháng cho toàn bộ stack production (GCP e2-micro 1 GB RAM + Vercel Hobby + Let\'s Encrypt TLS)',
+        'Tối ưu ngữ cảnh: Giảm 60–70% token đầu vào qua bộ lọc 3 tầng để vận hành ổn định trong hạn mức 16K TPM',
+        'Kiểm thử toàn diện: Xác minh qua 80 backend tests (pytest), bộ Playwright E2E và bộ kiểm thử endpoint tự động'
+      ]
+    },
+    links: {
+      github: 'https://github.com/Neshaki091/Enterprise-Knowledge-Platform',
+      demo: 'https://enterprise-knowledge-platform-yffi.vercel.app/'
+    },
+    featured: true
+  },
+  {
     id: 'waterbase',
     title: 'Waterbase',
     subtitle: {

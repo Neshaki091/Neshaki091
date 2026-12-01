@@ -1,189 +1,437 @@
+
 %-------------------------------------------------------------------------------
-% Mẫu CV Chuẩn Harvard (Bản Tiếng Việt)
-% Tối ưu cho hệ thống ATS và bố cục chuẩn 1 trang
-% Ứng viên: HUỲNH CÔNG LUYỆN
-% Vị trí mục tiêu: Junior AI Engineer | Junior RAG Engineer | Junior ML/AI Engineer
-%                  Backend AI Engineer | AI Chatbot Engineer
+% HARVARD-STYLE RESUME / CV
+% Ung vien: HUYNH CONG LUYEN
+% Dinh huong: AI / RAG Engineer | Backend AI Engineer
+%              Software Engineer (AI Systems & Backend)
+% Compiler: XeLaTeX
 %-------------------------------------------------------------------------------
 
 \documentclass[10pt,letterpaper]{article}
 
-% --- Engine Detection & Hỗ trợ Tiếng Việt / Unicode ---
+%===============================================================================
+% FONT AND VIETNAMESE CONFIGURATION
+%===============================================================================
+
 \usepackage{iftex}
+
 \ifPDFTeX
-  \usepackage[utf8]{vietnam}
-\else
-  \usepackage{fontspec}
+    \errmessage{Vui long chuyen compiler sang XeLaTeX}
 \fi
 
-% --- Cấu hình lề trang (Đo lường chính xác cho 1 trang duy nhất) ---
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+
+%===============================================================================
+% PAGE GEOMETRY
+%===============================================================================
+
 \usepackage[
-  letterpaper,
-  top=0.33in,
-  bottom=0.33in,
-  left=0.42in,
-  right=0.42in
+    letterpaper,
+    top=0.28in,
+    bottom=0.28in,
+    left=0.38in,
+    right=0.38in
 ]{geometry}
 
-% --- Gói định dạng văn bản ---
+%===============================================================================
+% TYPOGRAPHY AND FORMATTING
+%===============================================================================
+
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{xcolor}
-\usepackage{hyperref}
 \usepackage{tabularx}
 \usepackage[verbose=silent]{microtype}
-\linespread{1.04}
+\usepackage{hyperref}
 
-% --- Bảng màu ---
-\definecolor{primary}{RGB}{0, 0, 0}
-\definecolor{secondary}{RGB}{45, 45, 45}
-\definecolor{linkcolor}{RGB}{18, 65, 145}
+\linespread{1.01}
 
-% --- Cấu hình Hyperref ---
+%===============================================================================
+% COLOR PALETTE
+%===============================================================================
+
+\definecolor{primary}{RGB}{0,0,0}
+\definecolor{secondary}{RGB}{45,45,45}
+\definecolor{linkcolor}{RGB}{18,65,145}
+
+%===============================================================================
+% HYPERLINK CONFIGURATION
+%===============================================================================
+
 \hypersetup{
-  colorlinks=true,
-  linkcolor=linkcolor,
-  filecolor=linkcolor,
-  urlcolor=linkcolor,
-  pdfauthor={Huỳnh Công Luyện},
-  pdftitle={Huỳnh Công Luyện - CV Tiếng Việt},
-  pdfsubject={Kỹ sư AI / RAG CV},
-  pdfkeywords={RAG, Vector Search, LLM, Rust, Python, Qdrant, Lượng tử hóa}
+    colorlinks=true,
+    linkcolor=linkcolor,
+    filecolor=linkcolor,
+    urlcolor=linkcolor,
+    pdfauthor={Huynh Cong Luyen},
+    pdftitle={Huynh Cong Luyen - CV},
+    pdfsubject={Ky su AI / RAG},
+    pdfkeywords={RAG, Vector Search, LLM, Rust, Python, Qdrant, Quantization}
 }
 
-% --- Bỏ thụt lề và số trang ---
+%===============================================================================
+% GENERAL LAYOUT
+%===============================================================================
+
 \pagestyle{empty}
 \raggedbottom
-\setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
 
-% --- Định dạng tiêu đề mục ---
+%===============================================================================
+% SECTION FORMATTING
+%===============================================================================
+
 \titleformat{\section}{
-  \vspace{-4pt}\raggedright\large\bfseries\color{primary}
+    \vspace{-4pt}
+    \raggedright
+    \large
+    \bfseries
+    \color{primary}
 }{}{0em}{}[\color{black}\titlerule \vspace{2pt}]
 
-% --- Định dạng danh sách ---
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=1.15em, label={\small$\bullet$}, itemsep=1.1pt, parsep=0pt, topsep=0.6pt, partopsep=0pt]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-1pt}}
+%===============================================================================
+% CUSTOM COMMANDS
+%===============================================================================
 
-\newcommand{\resumeItem}[1]{\item \small{#1}}
+\newcommand{\resumeItemListStart}{
+    \begin{itemize}[
+        leftmargin=1.15em,
+        label={\small$\bullet$},
+        itemsep=0.7pt,
+        parsep=0pt,
+        topsep=0.4pt,
+        partopsep=0pt
+    ]
+}
+
+\newcommand{\resumeItemListEnd}{
+    \end{itemize}
+    \vspace{-1pt}
+}
+
+\newcommand{\resumeItem}[1]{
+    \item \small{#1}
+}
 
 \newcommand{\resumeSubheading}[4]{
-  \item[]
-  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
-    \textbf{#1} & \textbf{\small #2} \\
-    \textit{\small #3} & \textit{\small #4} \\
-  \end{tabular*}\vspace{1pt}
+    \item[]
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textbf{\small #2} \\
+        \textit{\small #3} & \textit{\small #4} \\
+    \end{tabular*}
+    \vspace{1pt}
 }
+
+%===============================================================================
+% DOCUMENT
+%===============================================================================
 
 \begin{document}
 
 %===============================================================================
-% THÔNG TIN CÁ NHÂN / LIÊN HỆ
+% HEADER / THONG TIN LIEN HE
 %===============================================================================
+
 \begin{center}
-  {\Large \textbf{Huỳnh Công Luyện}} \\ \vspace{2pt}
-  {\large \textbf{\color{secondary}KỸ SƯ AI / RAG}} \quad{\small$|$\quad \textbf{Workflow RAG $\bullet$ Tích hợp LLM $\bullet$ Dịch vụ Backend}} \\ \vspace{2.5pt}
-  \small{
-    Email: \href{mailto:huynhluyen839@gmail.com}{huynhluyen839@gmail.com} \quad$\bullet$\quad
-    Điện thoại: (+84) 926072506 \quad$\bullet$\quad
-    Địa điểm: TP. Hồ Chí Minh, Việt Nam
-  } \\ \vspace{1.5pt}
-  \small{
-    GitHub: \href{https://github.com/neshaki091}{github.com/neshaki091} \quad$\bullet$\quad
-    Portfolio: \href{https://Neshaki091.vercel.app}{Neshaki091.vercel.app} \quad$\bullet$\quad
-    Trạng thái: Sẵn sàng làm việc toàn thời gian
-  }
+
+    {\Large \textbf{HUỲNH CÔNG LUYỆN}} \\ \vspace{2pt}
+
+    {\large \textbf{\color{secondary}KỸ SƯ AI / RAG}}
+    \quad
+    {\small$|$\quad
+    \textbf{RAG $\bullet$ Tích hợp LLM $\bullet$ Backend}} \\ \vspace{2.5pt}
+
+    \small{
+        \href{mailto:huynhluyen839@gmail.com}
+        {huynhluyen839@gmail.com}
+        \quad$\bullet$\quad
+        \href{tel:+84926072506}
+        {(+84) 926 072 506}
+        \quad$\bullet$\quad
+        TP. Hồ Chí Minh, Việt Nam
+    } \\ \vspace{1.5pt}
+
+    \small{
+        \href{https://github.com/neshaki091}
+        {GitHub}
+        \quad$\bullet$\quad
+        \href{https://Neshaki091.vercel.app}
+        {Portfolio}
+        \quad$\bullet$\quad
+        \href{https://arq-rag-frontend.vercel.app/}
+        {ARQ-RAG Demo}
+    } \\ \vspace{1.5pt}
+
+    \small{\textit{Sẵn sàng làm việc toàn thời gian}}
+
 \end{center}
+
 \vspace{-3pt}
 
 %===============================================================================
-% TÓM TẮT CHUYÊN MÔN
+% TOM TAT CHUYEN MON
 %===============================================================================
-\section{Tóm tắt Chuyên môn}
+
+\section{Tóm tắt chuyên môn}
+
 \small{
-Sinh viên IT mới tốt nghiệp (GPA 3.34/4.0) với kinh nghiệm thực tế xây dựng hệ thống RAG/chatbot, tích hợp LLM API, đánh giá chất lượng prompt/output và triển khai dịch vụ backend. Tác giả \textbf{ARQ-RAG}, engine truy xuất vector giảm $18,8\times$ RAM hoạt động so với FAISS trên 5M vector (Khóa luận: 9.0/10), và dẫn dắt dự án \textbf{EduChatbot}, nơi em trực tiếp thiết kế workflow RAG và triển khai backend trên GCP Cloud Functions.
+Kỹ sư phần mềm định hướng \textbf{AI Systems \& Backend} (đã hoàn thành chương trình CNTT, GPA 3.34/4.0),
+có kinh nghiệm xây dựng hệ thống RAG, tích hợp LLM API, kiểm soát chất lượng đầu ra và tối ưu chi phí hạ tầng.
+Kiến trúc \textbf{ARQ-RAG} tăng \textbf{2.67 lần thông lượng} so với FAISS-PQ trên máy chủ 2 GB RAM (5M vector, Recall@16 chỉ chênh 0.06\%),
+xây dựng nền tảng RAG đa người thuê \textbf{EKP} chạy trong 1 GB RAM (\$0 hạ tầng) và dẫn dắt \textbf{EduChatbot} trên GCP.
 }
+
 \vspace{3.5pt}
 
 %===============================================================================
-% HỌC VẤN
+% HOC VAN
 %===============================================================================
+
 \section{Học vấn}
+
 \begin{itemize}[leftmargin=0pt, label={}]
-  \resumeSubheading
-    {Trường Đại học Giao thông vận tải TP. Hồ Chí Minh (UTH)}{TP. Hồ Chí Minh, Việt Nam}
-    {Cử nhân Công nghệ Thông tin \textnormal{(Đã hoàn thành chương trình; Chờ cấp bằng)}}{2022 -- 2026}
+
+    \resumeSubheading
+        {Trường Đại học Giao thông Vận tải TP. Hồ Chí Minh (UTH)}
+        {TP. Hồ Chí Minh, Việt Nam}
+        {Cử nhân Công nghệ Thông tin
+        \textnormal{(Đã hoàn thành chương trình học; chờ xét tốt nghiệp)}}
+        {2022 -- 2026}
+
     \resumeItemListStart
-      \resumeItem{\textbf{GPA:} 3.34 / 4.0 \quad$\bullet$\quad \textbf{Khóa luận:} ARQ-RAG --- Điểm bảo vệ: 9.0 / 10.0}
+
+        \resumeItem{
+            \textbf{GPA:} 3.34 / 4.0
+            \quad$\bullet$\quad
+            \textbf{Khóa luận:} ARQ-RAG
+            --- Điểm bảo vệ: 9.0 / 10.0
+        }
+
     \resumeItemListEnd
+
 \end{itemize}
+
 \vspace{0pt}
 
 %===============================================================================
-% KỸ NĂNG CỐT LÕI
+% KY NANG CHUYEN MON
 %===============================================================================
-\section{Kỹ năng Cốt lõi}
-\begin{itemize}[leftmargin=0pt, label={}, itemsep=1.0pt]
-  \item \small{\textbf{AI \& RAG:} Truy xuất ngữ nghĩa, Embeddings, Prompt Engineering, Đánh giá output, Viết lại truy vấn, Đối chiếu trích dẫn chống ảo giác, LangChain, QLoRA, Ragas}
-  \item \small{\textbf{Tìm kiếm Vector:} Qdrant, Supabase pgvector, Chỉ mục IVF, Lượng tử hóa Vector, Ánh xạ bộ nhớ (\texttt{mmap}), Đánh giá truy xuất}
-  \item \small{\textbf{Backend \& Cloud:} JavaScript (Node.js, Express), Python (FastAPI), Java (Spring Boot), Docker Compose, Nginx, MongoDB, Redis, GCP Cloud Functions, Git}
-  \item \small{\textbf{Ngoại ngữ:} Tiếng Anh: A2 (đọc hiểu tài liệu kỹ thuật và papers) $\bullet$ Tiếng Việt: Bản ngữ}
+
+\section{Kỹ năng chuyên môn}
+
+\begin{itemize}[
+    leftmargin=0pt,
+    label={},
+    itemsep=1.0pt
+]
+
+    \item \small{
+        \textbf{AI \& Hệ thống RAG:}
+        RAG Pipeline, Semantic Retrieval, Embeddings, Prompt Engineering,
+        Query Rewriting, Citation Grounding (chống Hallucination),
+        đánh giá chất lượng đầu ra (Ragas), LangChain, QLoRA.
+    }
+
+    \item \small{
+        \textbf{Cơ sở dữ liệu Vector \& Tối ưu hiệu năng:}
+        FAISS (\texttt{mmap}), Qdrant, Supabase pgvector, IVF Indexing,
+        Vector Quantization, Hybrid Search (RRF), tối ưu RAM/độ trễ và Benchmark.
+    }
+
+    \item \small{
+        \textbf{Backend, Cloud \& Vận hành:}
+        Python (FastAPI), Java (Spring Boot), JavaScript/TypeScript (React, Node.js),
+        PostgreSQL 16 (RLS, FTS, \texttt{SKIP LOCKED}), RESTful API, SSE, MCP,
+        Docker Compose, Nginx, GCP, Git, \texttt{pytest}, Playwright.
+    }
+
+    \item \small{
+        \textbf{Ngôn ngữ:}
+        Tiếng Anh: B1 (đọc hiểu tài liệu kỹ thuật)
+        $\bullet$
+        Tiếng Việt: Bản ngữ.
+    }
+
 \end{itemize}
+
 \vspace{2pt}
 
 %===============================================================================
-% DỰ ÁN & NGHIÊN CỨU TIÊU BIỂU
+% DU AN KY THUAT NOI BAT
 %===============================================================================
-\section{Dự án \& Nghiên cứu Tiêu biểu}
+
+\section{Dự án kỹ thuật nổi bật}
+
 \begin{itemize}[leftmargin=0pt, label={}]
 
-  % --- DỰ ÁN 1: ARQ-RAG ---
-  \item[]
-  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
-    \textbf{\large ARQ-RAG --- Engine Truy xuất Vector Thích ứng} & \textbf{\small 2026} \\
-    \textit{\small Tác giả chính \quad$|$\quad Thiết kế thuật toán \& Hiện thực Rust bằng AI \quad$|$\quad \href{https://arq-rag-frontend.vercel.app/}{Live Demo}} & \textit{\small Khóa luận: \textbf{9.0 / 10.0}} \\
-  \end{tabular*}\vspace{0pt}
-  \resumeItemListStart
-    \resumeItem{\textbf{Vai trò:} Thiết kế kiến trúc hệ thống (chỉ mục IVF, lượng tử hóa phần dư, định tuyến cụm thích ứng). Sử dụng AI agent sinh mã Rust hiệu năng cao (AVX2 SIMD, \texttt{mmap}); tự mình review và xác thực toàn bộ mã nguồn.}
-    \resumeItem{\textbf{RAM:} Giảm RAM hoạt động từ 1.931 MB (FAISS) xuống \textbf{102,6 MB} ($18,8\times$) trên 5 triệu vector Wikipedia DPR ($D$=768, CPU đơn luồng) bằng cách chỉ lưu mã 4-bit trên RAM; vector gốc truy xuất từ đĩa qua zero-copy \texttt{mmap}.}
-    \resumeItem{\textbf{Tốc độ \& Recall:} Đạt \textbf{4.522 QPS} (87,2\% Recall@16 trước rerank) và \textbf{99,2\% Recall@16} sau khi Float32 rerank tại 3.450 QPS. Lập chỉ mục 500K vector trong 20,2s (nhanh $1,93\times$ so với FAISS IVFPQ).}
-    \resumeItem{\textbf{Học được:} Lý thuyết lượng tử hóa vector, phân tích đánh đổi bộ nhớ (RAM vs. đĩa vs. cache), và xây dựng benchmark có khả năng tái tạo. \textit{Bài báo đã submit AMI 2026 [Đang bình duyệt]}.}
-  \resumeItemListEnd
-  \vspace{3.5pt}
+%-------------------------------------------------------------------------------
+% PROJECT 1: ARQ-RAG
+%-------------------------------------------------------------------------------
 
-  % --- DỰ ÁN 2: EduChatbot ---
-  \item[]
-  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
-    \textbf{\large EduChatbot --- Trợ lý Hỏi đáp Tài liệu RAG Tiếng Việt} & \textbf{\small Thg 06/2026} \\
-    \textit{\small Trưởng nhóm (6 thành viên) \quad$|$\quad Python, FastAPI, Java 17, Spring Boot, Qdrant, Llama 3.1 8B \quad$|$\quad \href{https://github.com/Neshaki091/Educhatbot}{GitHub}} & \textit{\small Đồ án Môn học Java} \\
-  \end{tabular*}\vspace{0pt}
-  \resumeItemListStart
-    \resumeItem{\textbf{Pipeline RAG \& Tích hợp:} Thiết kế workflow RAG toàn diện (parsing/phân đoạn tiếng Việt, embedding 384 chiều, truy xuất vector Qdrant, đối chiếu trích dẫn chống ảo giác); xây cầu nối FastAPI tích hợp với Spring Boot.}
-    \resumeItem{\textbf{Đánh giá, Cloud \& Trưởng nhóm:} Điều phối nhóm 6 người (theo dõi sprint, review mã nguồn) và deploy GCP Cloud Functions kết hợp Supabase + Qdrant Cloud; đánh giá A/B Ragas chứng minh RAG đạt độ trung thực cao hơn (0,303 vs. 0,292) và độ trễ thấp hơn (2,00s vs. 3,75s) so với fine-tuning.}
-  \resumeItemListEnd
-  \vspace{3.5pt}
+    \item[]
 
-  % --- DỰ ÁN 3: Waterbase ---
-  \item[]
-  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
-    \textbf{\large Waterbase --- Nền tảng BaaS Đa người dùng Tự host} & \textbf{\small Thg 11/2025} \\
-    \textit{\small Lập trình viên duy nhất \quad$|$\quad Node.js, Express, MongoDB, Redis, Docker Compose, Nginx \quad$|$\quad \href{https://tttn-project-waterbase-mini-clone-f.vercel.app/}{Live Demo}} & \textit{\small Đồ án Thực tập Tốt nghiệp} \\
-  \end{tabular*}\vspace{0pt}
-  \resumeItemListStart
-    \resumeItem{\textbf{Kiến trúc Backend \& Triển khai:} Tự thiết kế và điều phối nền tảng microservices gồm 7 services (Auth, App, WaterDB, Realtime, Storage, Rule Engine, Analytics) qua Nginx Gateway, vận hành thực tế ổn định trên VPS 1 GB RAM / 1 vCPU.}
-    \resumeItem{\textbf{Multi-Tenancy \& Phân quyền:} Triển khai mô hình cô lập dữ liệu Database-per-Application triệt tiêu rủi ro rò rỉ dữ liệu, xác thực JWT kèm xoay vòng refresh token, và Rule Engine (RBAC) phân quyền khai báo chi tiết cấp collection.}
-  \resumeItemListEnd
-  \vspace{3.5pt}
+    \begin{tabular*}{\textwidth}[t]
+        {l@{\extracolsep{\fill}}r}
 
-  % --- DỰ ÁN 4: Trợ lý AI Nội bộ ---
-  \item[]
-  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
-    \textbf{\large Trợ lý AI Nội bộ --- Lotus Hackathon VNG 2026} & \textbf{\small Thg 03/2026} \\
-    \textit{\small Lập trình viên Backend (đội 2 người) \quad$|$\quad Node.js, Express, Supabase pgvector, Gemini API, n8n \quad$|$\quad \href{https://devpost.com/software/internal-ai-assistance}{Video Demo}} & \textit{\small Tập đoàn VNG} \\
-  \end{tabular*}\vspace{0pt}
-  \resumeItemListStart
-    \resumeItem{\textbf{Backend AI Thần tốc (36h):} Xây dựng backend Node.js/Express hoàn chỉnh trong \textbf{36 giờ}, tích hợp RAG trên Supabase \texttt{pgvector} qua Gemini, cô lập dữ liệu multi-tenant bằng \texttt{clientId}, và router dự phòng ý định 3 tầng (parser $\rightarrow$ Gemini $\rightarrow$ từ khóa) kết hợp n8n.}
-  \resumeItemListEnd
+        \textbf{\large ARQ-RAG --- Engine truy xuất Vector tối ưu bộ nhớ}
+        &
+        \textbf{\small 2026}
+        \\
+
+        \textit{\small
+            Kiến trúc sư hệ thống \& Phát triển lõi (Rust/Python)
+            \quad$|$\quad
+            \href{https://arq-rag-frontend.vercel.app/}{Demo trực tiếp}
+        }
+        &
+        \textit{\small Khóa luận: \textbf{9.0 / 10.0}}
+        \\
+
+    \end{tabular*}
+
+    \vspace{0pt}
+
+    \resumeItemListStart
+
+        \resumeItem{
+            \textbf{Kiến trúc \& Phát triển lõi:}
+            Thiết kế engine lượng tử hóa 4-bit (3-bit SQ + 1-bit QJL),
+            \textbf{Cluster-Centric AVX2 SIMD Scanning} (LUT 36 KiB, nhỏ hơn 10x FAISS-PQ,
+            tăng thông lượng batch \textbf{3.3--5.5 lần}) và truy xuất \texttt{mmap} zero-copy;
+            ứng dụng AI Coding Agents viết Rust Engine và trực tiếp kiểm chứng toàn bộ mã nguồn.
+        }
+
+        \resumeItem{
+            \textbf{Tăng thông lượng trên cấu hình thấp:}
+            Trên máy ảo \textbf{2 vCPU / 2 GB RAM} (5M vector DPR, \texttt{mmap}),
+            đạt \textbf{98.8 QPS} tại 601.5 MB RSS --- \textbf{gấp 2.67 lần} FAISS-PQ (\textbf{37.0 QPS})
+            với \textbf{Recall@16 gần tương đương} (77.94\% vs. 78.00\%, -0.06 pp; NDCG@16 84.59\% vs. 84.66\%)
+            và P95 +7.9\% (67.89 vs. 62.90 ms), nơi index nạp RAM thuần bị OOM.
+        }
+
+        \resumeItem{
+            \textbf{Hiệu năng Batch \& Lập chỉ mục:}
+            Với \textit{geometric-margin routing} trên Wiki 5M DPR, đạt thông lượng batch
+            \textbf{cao hơn 27\%--33\%} FAISS-PQ (4-bit/dim) tại 77.12\%--80.22\% Recall@16 (-0.05--0.31 pp);
+            lập chỉ mục 500K vector trong \textbf{20.20 giây} (nhanh hơn FAISS IVFPQ 1.93x).
+        }
+
+        \resumeItem{
+            \textbf{Kiểm chứng hiệu năng:}
+            Xây dựng bộ Benchmark tái lập đánh đổi RAM/QPS/P95 trên Wiki 5M, HotpotQA, Qasper;
+            công trình được hội đồng chuyên môn thẩm định và chấp nhận công bố tại \textbf{AMI 2026}.
+        }
+
+    \resumeItemListEnd
+
+    \vspace{2.5pt}
+
+%-------------------------------------------------------------------------------
+% PROJECT 2: ENTERPRISE KNOWLEDGE PLATFORM (EKP)
+%-------------------------------------------------------------------------------
+
+    \item[]
+
+    \begin{tabular*}{\textwidth}[t]
+        {l@{\extracolsep{\fill}}r}
+
+        \textbf{\large Enterprise Knowledge Platform (EKP) --- Nền tảng RAG đa người thuê}
+        &
+        \textbf{\small 2026}
+        \\
+
+        \textit{\small
+            Phát triển độc lập
+            \quad$|$\quad
+            FastAPI, PostgreSQL 16, FAISS \texttt{mmap}, React 19, Docker
+            \quad$|$\quad
+            \href{https://enterprise-knowledge-platform-yffi.vercel.app/}{Demo trực tiếp}
+            $\bullet$
+            \href{https://github.com/Neshaki091/Enterprise-Knowledge-Platform}{GitHub}
+        }
+        &
+        \textit{\small Sản phẩm SaaS}
+        \\
+
+    \end{tabular*}
+
+    \vspace{0pt}
+
+    \resumeItemListStart
+
+        \resumeItem{
+            \textbf{Kiến trúc Ultra-Lean (\$0 / 1 GB RAM):}
+            Triển khai FastAPI (1 async worker), PostgreSQL 16 (job queue \texttt{SKIP LOCKED})
+            và FAISS \texttt{IO\_FLAG\_MMAP} tách theo tenant trên GCP \texttt{e2-micro} (1 GB RAM)
+            không cần Redis/Celery/Vector DB rời; áp dụng \textit{Zero Raw Storage} (SHA-256 + hủy file gốc).
+        }
+
+        \resumeItem{
+            \textbf{Hybrid Search, Lọc ngữ cảnh \& MCP:}
+            Kết hợp FAISS + PostgreSQL FTS (RRF), lọc ngữ cảnh 3 tầng (giảm 60--70\% token),
+            SSE streaming kèm trích dẫn; tích hợp \textbf{MCP Server} (\texttt{search\_knowledge\_base},
+            \texttt{get\_document\_context}) và Frontend 3 tầng vai trò (React 19, TypeScript).
+        }
+
+        \resumeItem{
+            \textbf{Bảo mật Multi-Tenant \& Kiểm thử:}
+            Áp dụng PostgreSQL Row-Level Security (RLS) với role \texttt{NOSUPERUSER / NOBYPASSRLS}
+            (\textit{fail-closed}), cô lập phòng ban/tenant, quota 30 RPM / 16K TPM;
+            kiểm chứng qua 80 backend tests (\texttt{pytest}) và Playwright E2E.
+        }
+
+    \resumeItemListEnd
+
+    \vspace{2.5pt}
+
+%-------------------------------------------------------------------------------
+% PROJECT 3: EDUCHATBOT
+%-------------------------------------------------------------------------------
+
+    \item[]
+
+    \begin{tabular*}{\textwidth}[t]
+        {l@{\extracolsep{\fill}}r}
+
+        \textbf{\large EduChatbot --- Trợ lý AI tra cứu tài liệu tiếng Việt}
+        &
+        \textbf{\small 06/2026}
+        \\
+
+        \textit{\small
+            Trưởng nhóm kỹ thuật (6 thành viên)
+            \quad$|$\quad
+            Python, FastAPI, Java 17, Spring Boot, Qdrant, Llama 3.1 8B
+            \quad$|$\quad
+            \href{https://github.com/Neshaki091/Educhatbot}{GitHub}
+        }
+        &
+        \textit{\small Hệ thống Web \& AI}
+        \\
+
+    \end{tabular*}
+
+    \vspace{0pt}
+
+    \resumeItemListStart
+
+        \resumeItem{
+            \textbf{Pipeline RAG \& Tích hợp hệ thống:}
+            Thiết kế luồng xử lý tài liệu tiếng Việt (chunking, Embedding 384D, Qdrant)
+            kèm Citation Grounding giảm Hallucination; xây dựng FastAPI Bridge bất đồng bộ
+            tích hợp với các dịch vụ Spring Boot hiện hữu.
+        }
+
+        \resumeItem{
+            \textbf{Quản lý nhóm, Cloud \& Ra quyết định kỹ thuật:}
+            Điều phối nhóm 6 kỹ sư (Sprint, Code Review); triển khai serverless trên
+            GCP Cloud Functions, Supabase, Qdrant Cloud. Blind A/B Testing (Ragas) cho thấy
+            RAG trung thực hơn (0.303 vs. 0.292) và giảm 46\% độ trễ (2.00s vs. 3.75s) so với Fine-tuning.
+        }
+
+    \resumeItemListEnd
 
 \end{itemize}
 

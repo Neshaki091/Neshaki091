@@ -92,6 +92,25 @@ export const timelineData: TimelineItem[] = [
       vi: 'Dẫn dắt nhóm 6 thành viên thiết kế và phát triển trợ lý hỏi đáp tài liệu môn học Spring Boot 3 + LangChain4j + Qdrant với quy trình đánh giá tự động LLM-as-a-Judge và cầu nối FastAPI phục vụ mô hình LoRA.'
     },
     type: 'project'
+  },
+  {
+    year: {
+      en: 'Nov 2026 – Present',
+      vi: 'Thg 11/2026 – Hiện tại'
+    },
+    title: {
+      en: 'Enterprise Knowledge Platform (EKP)',
+      vi: 'Enterprise Knowledge Platform (EKP)'
+    },
+    subtitle: {
+      en: 'Sole Developer | Multi-Tenant Enterprise RAG SaaS',
+      vi: 'Phát triển độc lập | Nền tảng RAG Doanh nghiệp Đa người thuê'
+    },
+    description: {
+      en: 'Architected and deployed an Ultra-Lean multi-tenant RAG SaaS (FastAPI, PostgreSQL 16 RLS, FAISS mmap, React 19, MCP Server) running in 1 GB RAM ($0 infrastructure cost) with Hybrid Search, 3-stage context filtering, and 80+ automated tests.',
+      vi: 'Thiết kế và triển khai nền tảng RAG SaaS đa người thuê theo kiến trúc Ultra-Lean (FastAPI, PostgreSQL 16 RLS, FAISS mmap, React 19, MCP Server) vận hành trong 1 GB RAM ($0 chi phí hạ tầng), tích hợp Hybrid Search, lọc ngữ cảnh 3 tầng và hơn 80 kiểm thử tự động.'
+    },
+    type: 'project'
   }
 ];
 
